@@ -21,7 +21,11 @@ A single-page app that applies a monthly momentum rotation to the 11 US equity s
 
 ## Data
 
-Dividend-adjusted month-end closes from Yahoo Finance, Oct 2024 to 13 Oct 2026, embedded in `index.html`. The page does not fetch live prices. To refresh, replace the `RAW` object in the script with newer closes.
+Dividend-adjusted month-end closes from Yahoo Finance, from Oct 2024 to the latest US close, stored in `data.json`.
+
+The data refreshes itself: the GitHub Action in `.github/workflows/refresh-data.yml` runs `scripts/fetch_data.py` every US trading day (6:30am Malaysia time) and commits the new `data.json`. To refresh on demand, open the **Actions** tab → **Refresh sector data** → **Run workflow**.
+
+If `data.json` can't be loaded (e.g. opening the file straight from disk), the page falls back to the 14 Oct 2026 snapshot embedded in `index.html`.
 
 ## Run it
 
